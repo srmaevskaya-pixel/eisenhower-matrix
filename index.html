@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eisenhower Matrix</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f5;
+}
+
+h1 {
+  text-align: center;
+  margin: 20px;
+}
+
+button {
+  display: block;
+  margin: 0 auto 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 80vh;
+  gap: 10px;
+  padding: 10px;
+}
+
+.quadrant {
+  border-radius: 12px;
+  padding: 10px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.task {
+  background: #e3f2fd;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 8px;
+  cursor: grab;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Eisenhower Matrix</h1>
+<button onclick="addTask()">+ Add Task</button>
+
+<div class="matrix">
+
+  <div class="quadrant" id="doNow" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h2>🔥 Do Now</h2>
+  </div>
+
+  <div class="quadrant" id="schedule" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h2>📅 Schedule</h2>
+  </div>
+
+  <div class="quadrant" id="delegate" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h2>📨 Delegate</h2>
+  </div>
+
+  <div class="quadrant" id="eliminate" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h2>🗑 Eliminate</h2>
+  </div>
+
+</div>
+
+<script>
+function allowDrop(ev) {
+  ev.preventDefault();
+}
+
+function drag(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev) {
+  ev.preventDefault();
+  const data = ev.dataTransfer.getData("text");
+  ev.target.closest('.quadrant').appendChild(document.getElementById(data));
+}
+
+function addTask() {
+  const text = prompt("Enter task:");
+  if (!text) return;
+
+  const task = document.createElement("div");
+  task.className = "task";
+  task.draggable = true;
+  task.ondragstart = drag;
+  task.id = "task" + Date.now();
+  task.innerText = text;
+
+  document.getElementById("doNow").appendChild(task);
+}
+</script>
+
+</body>
+</html>
